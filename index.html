@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dowa App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 50%, #0f3d1f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Islamic pattern background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 165, 116, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 165, 116, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f5f0 100%);
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), 
+                        0 0 40px rgba(212, 165, 116, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 850px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Islamic corner decoration */
+        .container::before,
+        .container::after {
+            content: '✨';
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(212, 165, 116, 0.4);
+        }
+
+        .container::before {
+            top: 20px;
+            left: 20px;
+        }
+
+        .container::after {
+            bottom: 20px;
+            right: 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #1a472a 0%, #d4a574 50%, #1a472a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        h1:hover {
+            transform: scale(1.08) translateY(-2px);
+            filter: drop-shadow(0 8px 15px rgba(212, 165, 116, 0.3));
+        }
+
+        .title-subtitle {
+            color: #1a472a;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 50%, #1a472a 100%);
+            color: #f8f5f0;
+            border: 2px solid #d4a574;
+            padding: 16px 35px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 30px rgba(26, 71, 42, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            min-width: 160px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 16px 40px rgba(212, 165, 116, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border-color: #e8c085;
+        }
+
+        button:active {
+            transform: translateY(-2px) scale(0.98);
+            box-shadow: 0 8px 20px rgba(26, 71, 42, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .image-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(26, 71, 42, 0.25),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+                        0 0 30px rgba(212, 165, 116, 0.2);
+            margin: 20px auto 40px;
+            max-width: 650px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f5f0 100%);
+            border: 3px solid rgba(212, 165, 116, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .image-container:hover {
+            box-shadow: 0 20px 60px rgba(26, 71, 42, 0.35),
+                        0 0 40px rgba(212, 165, 116, 0.3);
+            border-color: rgba(212, 165, 116, 0.6);
+        }
+
+        img {
+            width: 100%;
+            height: 420px;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: linear-gradient(135deg, #ffffff 0%, #fafaf8 100%);
+            padding: 15px;
+        }
+
+        .image-container:hover img {
+            transform: scale(1.03);
+        }
+
+        .info {
+            margin-top: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 50%, #1a472a 100%);
+            border-radius: 20px;
+            border: 2px solid rgba(212, 165, 116, 0.4);
+            box-shadow: 0 10px 30px rgba(26, 71, 42, 0.2),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .info:hover {
+            box-shadow: 0 15px 40px rgba(26, 71, 42, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border-color: rgba(212, 165, 116, 0.6);
+        }
+
+        .info p {
+            color: #f8f5f0;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .info p strong {
+            color: #d4a574;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 2.8rem;
+                margin-bottom: 10px;
+            }
+
+            .title-subtitle {
+                margin-bottom: 20px;
+                font-size: 0.85rem;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+
+            button {
+                padding: 14px 30px;
+                font-size: 1rem;
+                min-width: 140px;
+                width: 100%;
+            }
+
+            img {
+                height: 320px;
+            }
+
+            .image-container {
+                max-width: 100%;
+            }
+
+            .info {
+                padding: 20px;
+            }
+
+            .info p {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 15px;
+                border-radius: 20px;
+            }
+
+            .container::before,
+            .container::after {
+                display: none;
+            }
+
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 8px;
+            }
+
+            .title-subtitle {
+                font-size: 0.8rem;
+                margin-bottom: 15px;
+            }
+
+            .button-container {
+                gap: 12px;
+                margin-bottom: 25px;
+            }
+
+            button {
+                padding: 12px 20px;
+                font-size: 0.95rem;
+                min-width: 120px;
+            }
+
+            img {
+                height: 250px;
+                padding: 10px;
+            }
+
+            .info {
+                padding: 15px;
+                margin-top: 15px;
+            }
+
+            .info p {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+        }
+
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            button {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title-subtitle">Islamic Supplications</div>
+        <h1 id="counter">1</h1>
+
+        <div class="button-container">
+            <button class="btnb">⬅️ Back Dowa</button>
+            <button class="btnn">Next Dowa ➡️</button>
+        </div>
+
+        <div class="image-container">
+            <img src="./1 dua.png" alt="Dowa Image">
+        </div>
+
+        <div class="info">
+            <p><strong>🕌 Dowa App - Duas & Supplications</strong></p>
+            <p>Explore beautiful Islamic supplications. Use the navigation buttons to browse through different duas.</p>
+        </div>
+    </div>
+<script>
+    let head = document.getElementById("counter")
+    let next = document.querySelector(".btnn")
+    let back = document.querySelector(".btnb")
+    let image = document.querySelector("img")
+    
+    // Array of all dowa images
+    const dowaImages = [
+        "./1 dua.png",
+        "./2 dua.png",
+        "./3 dua.png",
+        "./4 dua.png",
+        "./5 dua.png",
+        "./6 dua.png",
+        "./7 dua.png",
+        "./8 dua.png",
+        "./9 dua.png",
+        "./10 dua.png",
+    ]
+    
+    let currentIndex = 0
+    
+    // Function to update display
+    function updateDisplay() {
+        image.src = dowaImages[currentIndex]
+        head.textContent = currentIndex + 1 // Display 1-based index
+    }
+    
+    // Function to go to next dowa
+    function goToNext() {
+        currentIndex = (currentIndex + 1) % dowaImages.length
+        updateDisplay()
+        animateButton(next)
+    }
+    
+    // Function to go to previous dowa
+    function goToPrevious() {
+        currentIndex = (currentIndex - 1 + dowaImages.length) % dowaImages.length
+        updateDisplay()
+        animateButton(back)
+    }
+    
+    // Animate button click effect
+    function animateButton(button) {
+        button.style.transform = "scale(0.95)"
+        setTimeout(() => {
+            button.style.transform = ""
+        }, 100)
+    }
+    
+    // Next button functionality
+    next.addEventListener("click", goToNext)
+    
+    // Back button functionality
+    back.addEventListener("click", goToPrevious)
+    
+    // Keyboard navigation - Arrow keys
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+            event.preventDefault()
+            goToNext()
+        } else if (event.key === "ArrowLeft") {
+            event.preventDefault()
+            goToPrevious()
+        }
+    })
+    
+    // Initialize display
+    updateDisplay()
+</script>
+</script>
+</html>
